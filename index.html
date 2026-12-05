@@ -181,6 +181,27 @@ h1 .t{animation:none}
 .btn{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 3px 0 var(--edge)}
 .btn.alt{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 3px 0 var(--edge)}
 body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.6px) 0 0/28px 28px,linear-gradient(170deg,#e9f1ff 0%,#f3efff 55%,#e8f7f4 100%);background-attachment:fixed}
+
+.lvbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px;border:1.5px solid var(--edge)}
+.lvbar i{display:block;height:100%;background:linear-gradient(90deg,#8fa0ff,#f3c24f)}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calw{text-align:center;font-size:.75rem;color:var(--sub)}
+.calc{aspect-ratio:1/1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--sub);background:transparent}
+.calc.me{background:#b8c6f5;color:#1f2a4d;font-weight:700}
+.calc.tt{background:#a9dccf;color:#1f2a4d;font-weight:700}
+.calc.both{background:linear-gradient(135deg,#b8c6f5,#f3c24f);color:#1f2a4d;font-weight:700}
+.calc.today{outline:2.5px solid var(--edge)}
+.penbar{position:sticky;top:6px;z-index:6;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:5px 8px;margin:6px 0;box-shadow:0 3px 10px var(--glow)}
+.penbar label{margin:0 0 2px;font-size:.74rem}
+.penbar .row{margin:0}
+.penbar .pen{transform:scale(.82);margin:-3px}
+.hbox .chip{font-size:.74rem;padding:0 8px}
+.hbox{padding:6px 8px 4px}
+.hbt{font-size:.74rem}
+#hcat .tab{font-size:.78rem;padding:0 10px}
+#hcat{gap:4px}
+.gacha{font:inherit;font-size:.8rem;font-weight:700;color:#4a3206;background:linear-gradient(180deg,#ffe9a8,#f3c24f);border:2px solid var(--edge);border-radius:999px;padding:1px 12px;cursor:pointer;margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -268,14 +289,13 @@ body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.
     <button class="ghost" id="lo">ログアウト(この端末のリストから消す)</button>
   </div>
   <div class="card">
-    <label style="margin-top:0">ペンの色(文字をえらんでタップ / このあと書く文字にも)</label>
-    <div class="row" id="pens"></div>
     <div class="row" style="margin:4px 0"><button class="tab" id="t0" aria-pressed="true" data-r="{:heart:} えもじ"></button><button class="tab" id="t1" aria-pressed="false">(*^_^*) 顔文字</button><button class="tab" id="t2" aria-pressed="false">☆彡 デコ</button></div>
     <div class="chips" id="egc" style="max-height:none"></div>
     <div class="eg" id="eg"></div>
     <label style="margin-top:10px">♡ 書き出しのヒント(タップすると入るよ)</label>
     <div class="row" id="hcat" style="margin:2px 0 6px"></div>
-    <div class="hbox" id="hbox"><div class="hbt" id="hbt"></div><div class="chips" id="hints" style="max-height:none"></div></div>
+    <div class="hbox" id="hbox"><div class="hbt" id="hbt"></div><button class="gacha" id="gacha" type="button">テーマガチャ(おまかせで書き出し)</button><div class="chips" id="hints" style="max-height:none"></div></div>
+    <div class="penbar"><label>ペンの色(文字をえらんでタップ / このあと書く文字にも)</label><div class="row" id="pens"></div></div>
     <div class="nbp"><div class="nbd" id="nbd"></div>
     <div id="tx" contenteditable="true" role="textbox" aria-multiline="true" data-ph="きょうのできごと、ひみつの話、なんでも書いてね♡&#10;&#10;朝はなにしてた？ お昼は？ 夜は？&#10;うれしかったこと、もやもやしたこと、&#10;なんでも長〜く書いてだいじょうぶだよ"></div></div>
     <div class="note" id="cnt" style="text-align:right;margin-top:2px"></div>
@@ -316,7 +336,7 @@ body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.
     <div class="stat" id="pst"></div>
     <button class="btn alt" id="sharepost" hidden data-r="{:mail:} 相手に「書いたよ」を知らせる"></button>
   </div>
-  <div class="row" id="vtabs" style="margin:6px 0 8px"><button class="tab" id="tabP" aria-pressed="true" type="button" data-r="{:book:} ノートのページ"></button><button class="tab" id="tabA" aria-pressed="false" type="button" data-r="{:camera:} 写真アルバム"></button></div>
+  <div class="row" id="vtabs" style="margin:6px 0 8px"><button class="tab" id="tabP" aria-pressed="true" type="button" data-r="{:book:} ノートのページ"></button><button class="tab" id="tabA" aria-pressed="false" type="button" data-r="{:camera:} 写真アルバム"></button><button class="tab" id="tabR" aria-pressed="false" type="button" data-r="{:crown:} ふたりのきろく"></button></div>
   <div class="stat" id="nst">読み込み中…</div>
   <div id="pages"></div>
   <button class="btn alt" id="more" hidden>むかしのページをもっと見る</button>
@@ -325,6 +345,7 @@ body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.
     <div class="stat" id="ast"></div>
     <div id="agrid"></div>
   </div>
+  <div id="rec" hidden><div class="stat" id="rst"></div><div id="rbody"></div></div>
   <div id="lbox" hidden><button id="lbx" type="button" aria-label="とじる">✕</button><img id="lbi" alt=""><div id="lbc"></div></div>
 </section>
 
@@ -407,9 +428,9 @@ window.KN_MORE=function(ICONS,LABEL,F){
     ["husky","ハスキー",{fur:"#8d99a8",ears:"point",inner:"#ffc7d9",mask:"#59606b",muz:"#fff",blaze:1,eye:"#4aa8ff",eyeW:1,tongue:1}],
     ["dalmatian","ダルメシアン",{fur:"#fff",st:"#cfc6dc",ears:"float",ear:"#2f2a2f",spots:[[9,14,1.5],[22,13,1.3],[19,10,1],[12,10,1]],muz:"#fff"}],
     ["beagle","ビーグル",{fur:"#d4994f",ears:"float",ear:"#7a4524",blaze:1,muz:"#fff",tongue:1}],
-    ["maltese","マルチーズ",{fur:"#fff",st:"#d9cfe6",ears:"long",ear:"#fff",muz:"#fff",bow:1}],
-    ["yorkie","ヨークシャーテリア",{fur:"#c58a45",ears:"point",ear:"#5f6877",inner:"#ffc7d9",mask:"#5f6877",muz:"#d9a05b",bow:1,eyeW:1}],
-    ["shihtzu","シーズー",{fur:"#b98d63",ears:"long",ear:"#8a5f3a",blaze:1,muz:"#fff",bow:1}],
+    ["maltese","マルチーズ",{fur:"#fff",st:"#d9cfe6",ears:"long",ear:"#fff",muz:"#fff"}],
+    ["yorkie","ヨークシャーテリア",{fur:"#c58a45",ears:"point",ear:"#5f6877",inner:"#ffc7d9",mask:"#5f6877",muz:"#d9a05b",eyeW:1}],
+    ["shihtzu","シーズー",{fur:"#b98d63",ears:"long",ear:"#8a5f3a",blaze:1,muz:"#fff"}],
     ["collie","ボーダーコリー",{fur:"#2f2a2f",ears:"float",blaze:1,muz:"#fff",nose:"#111",eyeW:1,tongue:1}],
     ["akita","秋田犬",{fur:"#d98b3a",ears:"point",inner:"#ffc7d9",muz:"#fff3e0",cw:"#fff3e0",mw:6,mh:4.6}],
     ["samoyed","サモエド",{fur:"#fff",st:"#d9cfe6",ears:"round",cheek:1,muz:"#fff",tongue:1}],
@@ -438,7 +459,20 @@ window.KN_MORE=function(ICONS,LABEL,F){
   V("husky","huskyred","ハスキー(レッド)",{fur:"#c98a5a",mask:"#9a5a38"});
   V("pug","pugblack","パグ(黒)",{fur:"#4a4047",ear:"#2a2427",muz:"#2a2427"});
   V("golden","goldenwhite","ホワイトゴールデン",{fur:"#fff3dc",ear:"#f1d7a8"});
-  ["shiba","tpbeige","pombeige","maltese","pomblack","tpbrown","corgi","toypoodle","golden","chihuahua","pomeranian","pug","tpwhite","tpsilver","pomwhite","shibablack","chiwhite","frenchblack"].forEach(function(k){var d=DOGS.filter(function(x){return x[0]===k})[0];if(!d)return;var o={};for(var q in d[2])o[q]=d[2][q];o.bow=1;DOGS.push([k+"b",d[1]+"(リボン)",o])});
+  V("beagle","jackrussell","ジャックラッセル",{fur:"#fff",ear:"#c9772e",blaze:0,muz:"#fff"});
+  V("collie","sheltie","シェルティ",{fur:"#d98b3a",muz:"#fff",blaze:1});
+  V("bichon","westie","ウェスティ",{ears:"point",puff:0,ear:"#fff"});
+  V("frenchbull","bulldog","ブルドッグ",{fur:"#e8c9a0",muz:"#d9b48a",ears:"float",ear:"#c9a070"});
+  V("samoyed","chowchow","チャウチャウ",{fur:"#d98b3a",st:"#7a4a20",muz:"#e8b070"});
+  V("akita","akitawhite","秋田犬(白)",{fur:"#fff",muz:"#fff"});
+  V("shihtzu","peke","ペキニーズ",{fur:"#d8a15a",ear:"#a8702e"});
+  V("beagle","basset","バセットハウンド",{ears:"long",ear:"#8a5530"});
+  V("corgi","corgitri","コーギー(トライ)",{fur:"#3a3338",muz:"#fff",inner:"#c98a5a"});
+  V("tpbeige","mixdog","ミックス犬",{fur:"#e8d3b5",ear:"#c9a77a"});
+  V("golden","irish","アイリッシュセッター",{fur:"#b4502c",ear:"#8a3a1c",muz:"#d98a5a"});
+  V("chihuahua","chilong","ロングコートチワワ",{fur:"#d9a066",ears:"long",ear:"#b57a40"});
+  V("pomeranian","pomtri","ポメラニアン(チョコ)",{fur:"#8a5a3a",muz:"#c99a6a"});
+  V("maltese","yorkpoo","ヨープー",{fur:"#8d8a96",st:"#4b3426",ears:"fluffy",ear:"#8d8a96",puff:1,muz:"#c9c6d0"});
   var dogKeys=[];
   DOGS.forEach(function(d){ICONS[d[0]]=dog(d[2]);LABEL[d[0]]=d[1];dogKeys.push(d[0])});
   /* ---------- どうぶつ(いぬと同じ画風でそろえる) ---------- */
@@ -795,6 +829,8 @@ window.KN_MORE=function(ICONS,LABEL,F){
       hb.textContent="";$("hbt").textContent="▼ 「"+HC[i][0]+"」のヒント(タップで書き出しが入るよ)";var bx=$("hbox");bx.classList.remove("pulse");void bx.offsetWidth;bx.classList.add("pulse");
       HC[i][1].forEach(function(h){var b=el("button","chip",h.replace(/:$/,""));b.type="button";noBlur(b);b.onclick=function(){var tx=ed.innerText||"";restore();document.execCommand("insertText",false,(tx.trim()?"\n":"")+h+" ");check()};hb.appendChild(b)});
     }
+    var TM=["今日いちばん小さな幸せは?","最近ひとりでニヤッとしたことは?","今日の自分に点数をつけるなら何点?(理由も)","いま食べたいもの3つ","今週中にやりたいことを1つ決めよう","最近買ってよかったもの","いまの気分を色で例えると?","今日会った人で印象に残った人","小学生の自分に今日のことを話すなら?","今日のごはんのレビュー","あしたの自分にひとこと","10年後の今日、なにしてたい?","今日のBGMをつけるなら?","今日の空の色と、そのとき思ったこと","【ミッション】空の写真を撮って送ろう","【ミッション】今日のごはんを撮って送ろう","【ミッション】お気に入りの場所を撮って送ろう","【ミッション】相手のいいところを3つ書こう","【ミッション】5分だけ散歩して、気づいたことを書こう","【ミッション】相手に聞いてみたいことを1つ考えよう","最近ふと思い出した昔のこと","いま使ってるおすすめのアプリ","今年の自分に賞をあげるなら?","最近感謝してること(相手にも)","今日のちょっと頑張ったこと","寝る前にやってること","いまいちばん行きたい場所とその理由","最近見た夢","最近「まいっか」と思えたこと","いまのお気に入りの香り・音・手ざわり"];
+    $("gacha").onclick=function(){var tx=ed.innerText||"";restore();document.execCommand("insertText",false,(tx.trim()?"\n":"")+"♪ 今日のテーマ: "+TM[Math.floor(Math.random()*TM.length)]+"\n");check()};noBlur($("gacha"));
     HC.forEach(function(c,i){var b=el("button","tab",c[0]);b.type="button";noBlur(b);b.onclick=function(){showH(i)};hcat.appendChild(b)});
     showH(0);
     function dt(){
@@ -1128,7 +1164,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   function closeBook(){if(unsub){unsub();unsub=null}try{$("sharepost").hidden=true}catch(e){}cur=null;pend=null;clearTimeout(timer);myName="";youLine()}
 
   function openBook(b){
-    closeBook();cur=b;limit=12;if(albumOn){albumOn=false;$("tabP").setAttribute("aria-pressed","true");$("tabA").setAttribute("aria-pressed","false");$("pages").hidden=false;$("nst").hidden=false;$("album").hidden=true}loadWriter(b);seenAt=parseInt(ls("kn_seen_"+b.h)||"0",10)||0;newBook[b.h]=false;try{updBadge()}catch(e){}$("sharepost").hidden=true;
+    closeBook();cur=b;limit=12;resetView();loadWriter(b);seenAt=parseInt(ls("kn_seen_"+b.h)||"0",10)||0;newBook[b.h]=false;try{updBadge()}catch(e){}$("sharepost").hidden=true;
     $("nt").textContent=b.id||(b.partner+"と私の交換ノート");
     $("kv").textContent=b.code||("ID: "+b.id);$("kc").hidden=true;
     rich($("askt"),"{:ribbon:} "+b.partner+"にお題をだそう(2つまで)");
@@ -1293,16 +1329,83 @@ window.KN_MORE=function(ICONS,LABEL,F){
 
 
   /* ---------- 写真アルバム ---------- */
-  var albumOn=false;
-  function setView(a){
-    albumOn=a;
-    $("tabP").setAttribute("aria-pressed",a?"false":"true");$("tabA").setAttribute("aria-pressed",a?"true":"false");
-    $("pages").hidden=a;$("nst").hidden=a;$("album").hidden=!a;
-    if(a)$("more").hidden=true;else if(cur&&db)subscribe();
-    if(a)loadAlbum();
+  var albumOn=false,mode="p";
+  function setView(m){
+    mode=m;albumOn=(m==="a");
+    [["p","tabP"],["a","tabA"],["r","tabR"]].forEach(function(x){$(x[1]).setAttribute("aria-pressed",m===x[0]?"true":"false")});
+    $("pages").hidden=m!=="p";$("nst").hidden=m!=="p";$("album").hidden=m!=="a";$("rec").hidden=m!=="r";
+    if(m!=="p")$("more").hidden=true;else if(cur&&db)subscribe();
+    if(m==="a")loadAlbum();if(m==="r")loadRec();
   }
-  $("tabP").onclick=function(){if(albumOn)setView(false)};
-  $("tabA").onclick=function(){if(!albumOn)setView(true)};
+  function resetView(){mode="p";albumOn=false;[["p","tabP"],["a","tabA"],["r","tabR"]].forEach(function(x){$(x[1]).setAttribute("aria-pressed",x[0]==="p"?"true":"false")});$("pages").hidden=false;$("nst").hidden=false;$("album").hidden=true;$("rec").hidden=true}
+  $("tabP").onclick=function(){if(mode!=="p")setView("p")};
+  $("tabA").onclick=function(){if(mode!=="a")setView("a")};
+  $("tabR").onclick=function(){if(mode!=="r")setView("r")};
+
+  /* ---------- ふたりのきろく ---------- */
+  var LV=[[0,"はじめまして","{:flower:}"],[5,"なかよし","{:heart:}"],[15,"ずっともだち","{:star:}"],[30,"ひみつの共有者","{:spark:}"],[60,"ソウルメイト","{:gem:}"],[100,"でんせつのふたり","{:crown:}"]];
+  var recMonth=null,recDocs=[];
+  function dkey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function loadRec(){
+    var body=$("rbody");body.textContent="";$("rst").textContent="読み込み中…";
+    var b=cur;if(!b||!db){$("rst").textContent="つながってないよ";return}
+    db.collection("nb/"+b.h+"/entries").orderBy("createdAt","desc").limit(400).get().then(function(s){
+      if(cur!==b||mode!=="r")return;
+      $("rst").textContent="";recDocs=s.docs.map(function(q){var d=q.data()||{};return{d:d,mine:isMine(d)}}).filter(function(x){return typeof x.d.createdAt==="number"&&!(typeof x.d.openAt==="number"&&x.d.openAt>Date.now())});
+      recMonth=new Date();recMonth.setDate(1);drawRec();
+    }).catch(function(){$("rst").textContent="読み込めませんでした"});
+  }
+  function drawRec(){
+    var body=$("rbody");body.textContent="";
+    var all=recDocs,total=all.length,mine=all.filter(function(x){return x.mine}).length;
+    var li=0;LV.forEach(function(l,i){if(total>=l[0])li=i});
+    var nx=LV[li+1];
+    var c1=el("div","cn");c1.appendChild(rich(el("b"),LV[li][2]+" ふたりのレベル Lv."+(li+1)+" 「"+LV[li][1]+"」"));
+    c1.appendChild(el("div","",cur.partner+" と私で、ぜんぶで "+total+" ページ(わたし "+mine+" / 相手 "+(total-mine)+")"));
+    if(nx){var pr=el("div","lvbar"),fi=el("i");fi.style.width=Math.min(100,Math.round((total-LV[li][0])/(nx[0]-LV[li][0])*100))+"%";pr.appendChild(fi);c1.appendChild(pr);c1.appendChild(el("div","note","つぎの「"+nx[1]+"」まで あと "+(nx[0]-total)+" ページ"))}
+    else c1.appendChild(el("div","note","いちばん上のレベルだよ!"));
+    body.appendChild(c1);
+    // streak
+    var days={};all.forEach(function(x){var k=dkey(new Date(x.d.createdAt));days[k]=(days[k]||0)|(x.mine?1:2)});
+    var st=0,dd=new Date();if(!days[dkey(dd)])dd.setDate(dd.getDate()-1);
+    while(days[dkey(dd)]){st++;dd.setDate(dd.getDate()-1)}
+    var c2=el("div","cn");c2.appendChild(rich(el("b"),"{:fire:} れんぞく記録"));
+    c2.appendChild(el("div","",st>0?"ふたりのどちらかが書いた日が、"+st+"日つづいてるよ!":"きょう書くと、れんぞく記録がスタートするよ"));
+    body.appendChild(c2);
+    // calendar
+    var y=recMonth.getFullYear(),mo=recMonth.getMonth();
+    var c3=el("div","cn");
+    var hd=el("div","calh");
+    var pv=el("button","ghost","‹ まえの月");pv.type="button";pv.onclick=function(){recMonth.setMonth(recMonth.getMonth()-1);drawRec()};
+    var nxb=el("button","ghost","つぎの月 ›");nxb.type="button";nxb.onclick=function(){recMonth.setMonth(recMonth.getMonth()+1);drawRec()};
+    hd.appendChild(pv);hd.appendChild(el("b","",y+"年"+(mo+1)+"月"));hd.appendChild(nxb);c3.appendChild(hd);
+    var gr=el("div","calg");
+    DAYS.forEach(function(w){gr.appendChild(el("div","calw",w))});
+    var f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),td=dkey(new Date());
+    for(var i=0;i<f;i++)gr.appendChild(el("div","calc"));
+    for(var k=1;k<=n;k++){
+      var key=y+"-"+(mo+1)+"-"+k,v=days[key]||0,cell=el("div","calc"+(v===3?" both":v===1?" me":v===2?" tt":"")+(key===td?" today":""),String(k));
+      gr.appendChild(cell);
+    }
+    c3.appendChild(gr);
+    var lg=el("div","note","青=わたし / ミント=相手 / 金=ふたりとも書いた日");c3.appendChild(lg);
+    body.appendChild(c3);
+    // memories
+    var c4=el("div","cn");c4.appendChild(rich(el("b"),"{:moon:} 思い出の日(まえの同じ日)"));
+    var now=new Date(),found=0;
+    [[1,"1か月前"],[3,"3か月前"],[6,"半年前"],[12,"1年前"],[24,"2年前"]].forEach(function(o){
+      var t0=new Date(now.getFullYear(),now.getMonth()-o[0],now.getDate()),kk=dkey(t0);
+      all.forEach(function(x){
+        if(dkey(new Date(x.d.createdAt))!==kk)return;
+        var pv2="";if(Array.isArray(x.d.segs))pv2=x.d.segs.map(function(g){return Array.isArray(g)&&typeof g[0]==="string"?g[0]:""}).join("");
+        pv2=pv2.replace(/\{:[A-Za-z0-9]+:\}/g,"").replace(/\s+/g," ").trim().slice(0,50);
+        var who=(typeof x.d.name==="string"&&x.d.name.trim())?x.d.name.trim().slice(0,12):(x.mine?"わたし":cur.partner);
+        c4.appendChild(el("div","q",o[1]+"の今日("+who+")"));c4.appendChild(el("div","",pv2||"(写真・おえかきなど)"));found++;
+      });
+    });
+    if(!found)c4.appendChild(el("div","note","まだ「まえの同じ日」のページはないよ。続けると、ここに思い出がたまるよ"));
+    body.appendChild(c4);
+  }
   function openLb(src,cap){$("lbi").src=src;$("lbc").textContent=cap;$("lbox").hidden=false}
   $("lbx").onclick=function(){$("lbox").hidden=true;$("lbi").removeAttribute("src")};
   $("lbox").onclick=function(e){if(e.target===$("lbox")){$("lbx").onclick()}};
