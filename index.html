@@ -133,6 +133,19 @@ h1 .t{background:linear-gradient(100deg,#2b3a7a 0%,#4d63e8 25%,#d9a93b 50%,#4d63
 .wb{font:inherit;font-size:.8rem;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:1px 9px 1px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:2px}
 .wb[aria-pressed="true"]{border-color:var(--pink);background:var(--mine);font-weight:700}
 .wb .em{width:1.3em;height:1.3em}
+
+.tab[aria-pressed="true"]{border-color:var(--pink)}
+#vtabs .tab{font-size:.95rem;padding:4px 14px}
+#vtabs .tab[aria-pressed="true"]{background:var(--pink);color:#fff;font-weight:700}
+.amo{font-weight:700;color:var(--edge);margin:12px 2px 4px;font-size:.95rem}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ag button{padding:0;border:2.5px solid #fff;border-radius:12px;background:var(--paper);box-shadow:0 0 0 2px var(--pink2);aspect-ratio:1/1;overflow:hidden;cursor:pointer}
+.ag img{width:100%;height:100%;object-fit:cover;display:block}
+#lbox{position:fixed;inset:0;z-index:300;background:rgba(15,20,50,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+#lbox[hidden]{display:none}
+#lbox img{max-width:100%;max-height:78vh;border-radius:12px;border:4px solid #fff;box-shadow:0 0 24px rgba(160,180,255,.6)}
+#lbc{color:#fff;margin-top:10px;font-size:.9rem;text-align:center}
+#lbx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--edge);font-size:1.1rem;cursor:pointer}
 /* ---- きらきらMAX ---- */
 .card,.book,.pg{border:3px solid transparent;background:linear-gradient(135deg,#fdfdff,#f3f6ff 55%,#f6f1ff) padding-box,linear-gradient(120deg,#7f9bff,#f3c24f,#b8a2ff,#6fe0d0,#7f9bff) border-box;background-size:100% 100%,300% 300%;animation:bd 6s linear infinite}
 .pg{background:linear-gradient(var(--mine),var(--mine)) padding-box,linear-gradient(120deg,#7f9bff,#f3c24f,#b8a2ff,#6fe0d0,#7f9bff) border-box;background-size:100% 100%,300% 300%}
@@ -146,6 +159,28 @@ h1 .t{background:linear-gradient(100deg,#2b3a7a 0%,#4d63e8 25%,#d9a93b 50%,#4d63
 .trail{position:fixed;pointer-events:none;z-index:98;font-style:normal;line-height:1;text-shadow:0 0 6px #fff;animation:trl .7s ease-out forwards}
 @keyframes trl{from{opacity:1;transform:scale(1) rotate(0)}to{opacity:0;transform:translateY(16px) scale(.3) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){.card,.book,.pg,.fall,.rise{animation:none}}
+
+/* ---- みやすさ優先(シンプル版) ---- */
+.sp{opacity:.5}
+.fall,.rise,.trail,.parade,.peek,.card::after,.btn::after{display:none!important}
+.sp img{opacity:.08}
+h1 .t{animation:none}
+.card,.book{animation:none;border:2px solid var(--line);background:var(--paper);box-shadow:0 2px 0 var(--line),0 8px 18px var(--glow)}
+.card::before{opacity:.8}
+.pg{animation:none;border:2px solid var(--line);background-image:none;box-shadow:0 2px 0 var(--line),0 6px 14px var(--glow)}
+.pg.me{background:var(--mine);border-color:#b8c6f5;margin-left:22px}
+.pg.tt{background:var(--theirs);border-color:#a9dccf;margin-right:22px}
+.txt{font-size:1.1rem;line-height:1.95;color:var(--ink)}
+.pgw{font-size:1.05rem}
+.pgt{font-size:.85rem;color:#4a5680}
+.pgp{color:#4a5680;font-size:.9rem}
+.pg.tt .pgw::before{content:"相手 ";font-size:.7rem;font-weight:700;background:#2fa58a;color:#fff;border-radius:99px;padding:1px 7px;margin-right:4px}
+.pg.me .pgw::before{content:"わたし ";font-size:.7rem;font-weight:700;background:var(--pink);color:#fff;border-radius:99px;padding:1px 7px;margin-right:4px}
+.lead,.note,.stat,label{color:#4a5680}
+.cn{background:rgba(255,255,255,.7)}
+.btn{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 3px 0 var(--edge)}
+.btn.alt{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 3px 0 var(--edge)}
+body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.6px) 0 0/28px 28px,linear-gradient(170deg,#e9f1ff 0%,#f3efff 55%,#e8f7f4 100%);background-attachment:fixed}
 </style>
 </head>
 <body>
@@ -281,9 +316,16 @@ h1 .t{background:linear-gradient(100deg,#2b3a7a 0%,#4d63e8 25%,#d9a93b 50%,#4d63
     <div class="stat" id="pst"></div>
     <button class="btn alt" id="sharepost" hidden data-r="{:mail:} 相手に「書いたよ」を知らせる"></button>
   </div>
+  <div class="row" id="vtabs" style="margin:6px 0 8px"><button class="tab" id="tabP" aria-pressed="true" type="button" data-r="{:book:} ノートのページ"></button><button class="tab" id="tabA" aria-pressed="false" type="button" data-r="{:camera:} 写真アルバム"></button></div>
   <div class="stat" id="nst">読み込み中…</div>
   <div id="pages"></div>
   <button class="btn alt" id="more" hidden>むかしのページをもっと見る</button>
+  <div id="album" hidden>
+    <div class="cn" style="margin:0 0 10px"><b>♡ ここの写真は、このノートの中だけのものだよ</b><div style="font-size:.84rem;color:var(--sub)">インターネットには公開されないよ。ID(交換日記の名前)とあいことばを知っている人だけが見られるよ。</div></div>
+    <div class="stat" id="ast"></div>
+    <div id="agrid"></div>
+  </div>
+  <div id="lbox" hidden><button id="lbx" type="button" aria-label="とじる">✕</button><img id="lbi" alt=""><div id="lbc"></div></div>
 </section>
 
 </div>
@@ -1086,7 +1128,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   function closeBook(){if(unsub){unsub();unsub=null}try{$("sharepost").hidden=true}catch(e){}cur=null;pend=null;clearTimeout(timer);myName="";youLine()}
 
   function openBook(b){
-    closeBook();cur=b;limit=12;loadWriter(b);seenAt=parseInt(ls("kn_seen_"+b.h)||"0",10)||0;newBook[b.h]=false;try{updBadge()}catch(e){}$("sharepost").hidden=true;
+    closeBook();cur=b;limit=12;if(albumOn){albumOn=false;$("tabP").setAttribute("aria-pressed","true");$("tabA").setAttribute("aria-pressed","false");$("pages").hidden=false;$("nst").hidden=false;$("album").hidden=true}loadWriter(b);seenAt=parseInt(ls("kn_seen_"+b.h)||"0",10)||0;newBook[b.h]=false;try{updBadge()}catch(e){}$("sharepost").hidden=true;
     $("nt").textContent=b.id||(b.partner+"と私の交換ノート");
     $("kv").textContent=b.code||("ID: "+b.id);$("kc").hidden=true;
     rich($("askt"),"{:ribbon:} "+b.partner+"にお題をだそう(2つまで)");
@@ -1121,6 +1163,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
     },function(){clearTimeout(timer);$("nst").textContent="読み込めませんでした"});
   }
 
+  function rdc(h){var c=hsl(h);if(!c||c[2]<=.42)return h;return"hsl("+Math.round(c[0])+","+Math.round(c[1]*100)+"%,40%)"}
   function hexOk(c){return typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c)}
   function qbox(title,items,qa){
     var b=el("div","cn");b.appendChild(rich(el("b"),title));
@@ -1183,9 +1226,9 @@ window.KN_MORE=function(ICONS,LABEL,F){
       if(Array.isArray(d.segs)){
         d.segs.slice(0,60).forEach(function(g){
           if(!Array.isArray(g)||typeof g[0]!=="string")return;
-          var sp2=rich(el("span"),g[0]);if(hexOk(g[1]))sp2.style.color=g[1];t.appendChild(sp2);
+          var sp2=rich(el("span"),g[0]);if(hexOk(g[1]))sp2.style.color=rdc(g[1]);t.appendChild(sp2);
         });
-      }else if(typeof d.text==="string"){t.textContent=d.text;if(hexOk(d.pen))t.style.color=d.pen}
+      }else if(typeof d.text==="string"){t.textContent=d.text;if(hexOk(d.pen))t.style.color=rdc(d.pen)}
       if(t.textContent||t.querySelector("img"))bodyEl.appendChild(t);
       if(typeof d.doodle==="string"&&d.doodle.indexOf("data:image/jpeg;base64,")===0){var dw=el("div","ph"),di=el("img");di.alt="おえかき";di.src=d.doodle;dw.appendChild(di);bodyEl.appendChild(dw)}
       if(d.yt&&typeof d.yt.id==="string"&&/^[A-Za-z0-9_-]{11}$/.test(d.yt.id))bodyEl.appendChild(ytBox(d.yt));
@@ -1248,6 +1291,49 @@ window.KN_MORE=function(ICONS,LABEL,F){
     }).then(function(){posting=false;check()});
   };
 
+
+  /* ---------- 写真アルバム ---------- */
+  var albumOn=false;
+  function setView(a){
+    albumOn=a;
+    $("tabP").setAttribute("aria-pressed",a?"false":"true");$("tabA").setAttribute("aria-pressed",a?"true":"false");
+    $("pages").hidden=a;$("nst").hidden=a;$("album").hidden=!a;
+    if(a)$("more").hidden=true;else if(cur&&db)subscribe();
+    if(a)loadAlbum();
+  }
+  $("tabP").onclick=function(){if(albumOn)setView(false)};
+  $("tabA").onclick=function(){if(!albumOn)setView(true)};
+  function openLb(src,cap){$("lbi").src=src;$("lbc").textContent=cap;$("lbox").hidden=false}
+  $("lbx").onclick=function(){$("lbox").hidden=true;$("lbi").removeAttribute("src")};
+  $("lbox").onclick=function(e){if(e.target===$("lbox")){$("lbx").onclick()}};
+  function loadAlbum(){
+    var g=$("agrid");g.textContent="";$("ast").textContent="読み込み中…";
+    var b=cur;if(!b||!db){$("ast").textContent="つながってないよ";return}
+    db.collection("nb/"+b.h+"/entries").orderBy("createdAt","desc").limit(120).get().then(function(s){
+      if(cur!==b||!albumOn)return;
+      var items=[],now=Date.now();
+      s.docs.forEach(function(q){
+        var d=q.data()||{};
+        if(typeof d.openAt==="number"&&d.openAt>now)return;
+        var mine=isMine(d),who=(typeof d.name==="string"&&d.name.trim())?d.name.trim().slice(0,12):(mine?(myName||"私"):cur.partner);
+        var cap=who+" ・ "+fmtFull(d.createdAt);
+        var ok=function(u){return typeof u==="string"&&u.indexOf("data:image/jpeg;base64,")===0};
+        if(Array.isArray(d.photos))d.photos.slice(0,4).forEach(function(u){if(ok(u))items.push({u:u,c:cap,t:d.createdAt,k:"写真"})});
+        else if(ok(d.photo))items.push({u:d.photo,c:cap,t:d.createdAt,k:"写真"});
+        if(ok(d.doodle))items.push({u:d.doodle,c:cap+" (おえかき)",t:d.createdAt,k:"おえかき"});
+      });
+      $("ast").textContent=items.length?"ぜんぶで "+items.length+" まい(タップで大きくなるよ)":"まだ写真がないよ。日記に写真をつけると、ここに集まるよ";
+      var mo="",grid=null;
+      items.forEach(function(it){
+        var d=new Date(it.t),m=isNaN(d)?"":d.getFullYear()+"年"+(d.getMonth()+1)+"月";
+        if(m!==mo){mo=m;g.appendChild(el("div","amo","✦ "+m));grid=el("div","ag");g.appendChild(grid)}
+        var bt=el("button","");bt.type="button";bt.setAttribute("aria-label",it.k+"を大きく見る");
+        var im=el("img");im.alt=it.k;im.src=it.u;im.loading="lazy";bt.appendChild(im);
+        bt.onclick=function(){openLb(it.u,it.c)};grid.appendChild(bt);
+      });
+      if(s.size>=120)g.appendChild(el("div","stat","いちばん新しい120ページぶんまで出しているよ"));
+    }).catch(function(){$("ast").textContent="読み込めませんでした"});
+  }
   function isMine(d,nm){
     if(nm===undefined)nm=myName;
     return(typeof d.name==="string"&&d.name)?(!!nm&&d.name===nm):d.key===me;
