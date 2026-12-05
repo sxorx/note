@@ -331,7 +331,6 @@ body{background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.
       <div id="asel"></div>
     </div>
 
-    <div class="cn"><b id="capt"></b><div class="chips" id="capc"></div></div>
     <button class="btn" id="post" disabled></button>
     <div class="stat" id="pst"></div>
     <button class="btn alt" id="sharepost" hidden data-r="{:mail:} 相手に「書いたよ」を知らせる"></button>
@@ -1161,7 +1160,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   function fmtFull(t){var d=new Date(t);if(isNaN(d))return"";return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日("+DAYS[d.getDay()]+") "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
   var openPg={};
   function fmt(t){var d=new Date(t);if(isNaN(d))return"";return(d.getMonth()+1)+"/"+d.getDate()+"("+DAYS[d.getDay()]+") "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
-  function closeBook(){if(unsub){unsub();unsub=null}try{$("sharepost").hidden=true}catch(e){}cur=null;pend=null;clearTimeout(timer);myName="";youLine()}
+  function closeBook(){if(unsub){unsub();unsub=null}try{$("sharepost").hidden=true}catch(e){}cur=null;pend=null;lastDocs=[];clearTimeout(timer);myName="";youLine()}
 
   function openBook(b){
     closeBook();cur=b;limit=12;resetView();loadWriter(b);seenAt=parseInt(ls("kn_seen_"+b.h)||"0",10)||0;newBook[b.h]=false;try{updBadge()}catch(e){}$("sharepost").hidden=true;
@@ -1468,6 +1467,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   function go(h,id,errEl){
     var b=books.filter(function(x){return x.h===h})[0];
     if(!b){b={h:h,id:id,partner:"あいて"};books.push(b);saveBooks()}
+    try{localStorage.removeItem("kn3_w_"+h)}catch(e){}
     errEl.textContent="";openBook(b);
   }
   $("lo").onclick=function(){
@@ -1481,6 +1481,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
     if(w&&typeof w.name==="string"&&w.name){myName=w.name.slice(0,12);myAva=has(ICONS,w.ava)?w.ava:"heart"}else{myName=""}
     youLine();
   }
+  var wConfirm="";
   function fillOld(){
     var w=$("wold");w.textContent="";
     if(!db||!cur)return;
@@ -1493,7 +1494,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
       w.textContent="";
       w.appendChild(el("label","","このノートで書いたことのある名前(タップでえらべるよ)"));
       var row=el("div","chips");
-      list.forEach(function(it){var c=el("button","chip",it[0]);c.type="button";c.onclick=function(){$("wn").value=it[0];wsel=it[1];drawAva()};row.appendChild(c)});
+      list.forEach(function(it){var c=el("button","chip",it[0]);c.type="button";c.onclick=function(){$("wn").value=it[0];wsel=it[1];wConfirm=it[0];drawAva()};row.appendChild(c)});
       w.appendChild(row);
     }).catch(function(){});
   }
@@ -1550,14 +1551,12 @@ window.KN_MORE=function(ICONS,LABEL,F){
   }
   var capDays=0,CAPS=[[0,"ふつうに出す"],[7,"1週間後"],[30,"1か月後"],[90,"3か月後"],[365,"1年後"]];
   function drawCap(){
-    var w=$("capc");w.textContent="";
+    var w=$("capc");if(!w)return;w.textContent="";
     CAPS.forEach(function(c){
       var b=el("button","chip",c[1]);b.type="button";b.setAttribute("aria-pressed",capDays===c[0]?"true":"false");
       b.onclick=function(){capDays=c[0];drawCap()};w.appendChild(b);
     });
   }
-  rich($("capt"),"{:ring:} タイムカプセルにする?(えらんだ日まで、ページがひらけないよ)");
-  drawCap();
   var doodle=null,yt=null;
   var DR=(function(){
     var cv=$("cv"),cx=cv.getContext("2d"),col=PENS[0],sz=6,er=false,hist=[],dirty=false,on=false,lp=null;
@@ -1679,14 +1678,15 @@ window.KN_MORE=function(ICONS,LABEL,F){
     });
   }
   function openWho(){
-    $("wn").value=myName||ls("kn2_name")||"";wsel=myAva;$("werr").textContent="";$("wback").hidden=!myName;fillOld();
+    $("wn").value=myName||ls("kn2_name")||"";wsel=myAva;$("werr").textContent="";wConfirm="";$("wback").hidden=!myName;fillOld();
     drawAva();show("whov");
   }
   $("wback").onclick=function(){show(cur?"nbv":"home")};
   $("wok").onclick=function(){
     var n=$("wn").value.trim().slice(0,12);
     if(!n){$("werr").textContent="なまえを入れてね";return}
-    if(cur&&lastDocs.some(function(q){var d=q.data()||{};return d.name===n&&d.key!==me})){$("werr").textContent="そのなまえは相手が使ってるよ。ちがうなまえにしてね(相手に見えなくなっちゃうよ)";return}
+    if(cur&&wConfirm!==n&&lastDocs.some(function(q){var d=q.data()||{};return d.name===n&&d.key!==me})){wConfirm=n;$("werr").textContent="「"+n+"」はこのノートにもうあるなまえだよ。あなた自身なら、もう一度「OK」をおしてね。べつの人なら、ちがうなまえにしてね(同じなまえだと、相手のお題などが見えなくなっちゃうよ)";return}
+    wConfirm="";
     myName=n;myAva=wsel;ls("kn2_name",n);ls("kn2_ava",myAva);if(cur)ls("kn3_w_"+cur.h,JSON.stringify({name:n,ava:myAva}));
     youLine();
     if(cur){if(db)subscribe();show("nbv")}else{renderBooks();show("home")}
