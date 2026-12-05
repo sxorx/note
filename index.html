@@ -38,7 +38,7 @@ h1 .t{color:var(--edge);text-shadow:0 2px 0 #fff,2px 3px 0 #ffd0ec}
 .ghost{background:none;border:0;color:var(--sub);font:inherit;cursor:pointer;padding:4px 8px}
 label{display:block;font-size:.86rem;color:var(--sub);margin:10px 0 3px}
 input{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px dashed var(--pink2);border-radius:14px;padding:8px 11px}
-#tx{min-height:340px;font:inherit;font-size:1.02rem;color:var(--ink);border:2px dashed var(--pink2);border-radius:14px;padding:0 11px;line-height:28px;background-color:var(--paper);background-image:repeating-linear-gradient(transparent,transparent 27px,var(--rule,var(--line)) 28px);outline:none;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+#tx{min-height:560px;font:inherit;font-size:1.05rem;color:var(--ink);border:0;padding:0 4px 0 0;line-height:32px;background:transparent;background-image:repeating-linear-gradient(transparent,transparent 31px,#f0bfe0 32px);outline:none;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 #tx:empty::before{content:attr(data-ph);color:var(--sub)}
 .book{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:1.02rem;color:var(--ink);background:var(--paper);border:2.5px solid var(--edge);border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;box-shadow:0 3px 0 #ecb6dd}
 .head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
@@ -105,6 +105,12 @@ h1 .t{background:linear-gradient(100deg,#c42a86 0%,#ff3f9a 25%,#9a6cf0 50%,#ff3f
 @keyframes bst{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(120deg)}}
 @media (prefers-reduced-motion:reduce){.gl,.btn::after,h1 .t,.card::after{animation:none}}
 
+
+.nbp{position:relative;margin:6px 0 2px;border:3px solid var(--edge);border-radius:18px;background:#fffdfd;padding:6px 12px 14px 46px;box-shadow:0 4px 0 #ecb6dd,0 8px 16px var(--glow)}
+.nbp::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:22px;background:radial-gradient(circle at 50% 50%,#ffe3f1 0 5px,#b99cff 5.5px 8px,transparent 8.5px) 0 0/22px 40px repeat-y}
+.nbp::after{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:rgba(255,79,160,.45)}
+.nbd{font-family:"Yusei Magic","Zen Maru Gothic",sans-serif;color:var(--edge);font-size:1rem;padding:6px 0 4px;border-bottom:2px solid #f0bfe0;margin-bottom:4px;line-height:1.4}
+#tx{caret-color:var(--pink)}
 /* ---- きらきらMAX ---- */
 .card,.book,.pg{border:3px solid transparent;background:linear-gradient(135deg,#fffbfe,#fff0f9 55%,#f6efff) padding-box,linear-gradient(120deg,#ff7fc0,#ffd36b,#b99cff,#7fdcf5,#ff7fc0) border-box;background-size:100% 100%,300% 300%;animation:bd 6s linear infinite}
 .pg{background:linear-gradient(var(--mine),var(--mine)) padding-box,linear-gradient(120deg,#ff7fc0,#ffd36b,#b99cff,#7fdcf5,#ff7fc0) border-box;background-size:100% 100%,300% 300%}
@@ -212,7 +218,8 @@ h1 .t{background:linear-gradient(100deg,#c42a86 0%,#ff3f9a 25%,#9a6cf0 50%,#ff3f
     <div class="eg" id="eg"></div>
     <label style="margin-top:10px">♡ 書き出しのヒント(タップすると入るよ)</label>
     <div class="chips" id="hints"></div>
-    <div id="tx" contenteditable="true" role="textbox" aria-multiline="true" data-ph="きょうのできごと、ひみつの話、なんでも書いてね♡&#10;&#10;朝はなにしてた？ お昼は？ 夜は？&#10;うれしかったこと、もやもやしたこと、&#10;なんでも長〜く書いてだいじょうぶだよ"></div>
+    <div class="nbp"><div class="nbd" id="nbd"></div>
+    <div id="tx" contenteditable="true" role="textbox" aria-multiline="true" data-ph="きょうのできごと、ひみつの話、なんでも書いてね♡&#10;&#10;朝はなにしてた？ お昼は？ 夜は？&#10;うれしかったこと、もやもやしたこと、&#10;なんでも長〜く書いてだいじょうぶだよ"></div></div>
     <div class="note" id="cnt" style="text-align:right;margin-top:2px"></div>
     <div class="ths" id="ths"></div>
     <div class="row"><button class="ghost" id="ph" data-r="{:camera:} 写真をつける(4まい)"></button><input type="file" id="pf" accept="image/*" multiple hidden></div>
@@ -349,7 +356,24 @@ window.KN_MORE=function(ICONS,LABEL,F){
     ["mix","ミックス犬",{fur:"#caa77a",ears:"float",ear:"#8d6a46",spots:[[20,12,2]],spc:"#8d6a46",muz:"#f1dfc0",tongue:1}]
   ];
   ICONS.music=[["M12 24V8.5l12-3V21","none","#8a55e6",2.4],[circ(9,24.5,3.6),"#ff5aa8"],[circ(21,21.5,3.6),"#ff5aa8"]];LABEL.music="おんがく";
-  ["shiba","tpbeige","pombeige","maltese","pomblack","tpbrown","corgi","toypoodle","golden","chihuahua","pomeranian","pug"].forEach(function(k){var d=DOGS.filter(function(x){return x[0]===k})[0];if(!d)return;var o={};for(var q in d[2])o[q]=d[2][q];o.bow=1;DOGS.push([k+"b",d[1]+"(リボン)",o])});
+  function V(base,key,label,ov){var d=DOGS.filter(function(x){return x[0]===base})[0];if(!d)return;var o={};for(var q in d[2])o[q]=d[2][q];for(var r in ov)o[r]=ov[r];DOGS.push([key,label,o])}
+  V("tpbrown","tpblack","トイプードル(黒)",{fur:"#3a3338",muz:"#5a4f55"});
+  V("tpbeige","tpwhite","トイプードル(白)",{fur:"#fff8ee",muz:"#fff"});
+  V("tpbeige","tpsilver","トイプードル(シルバー)",{fur:"#bfb9c4",muz:"#dcd7e0"});
+  V("toypoodle","tpred","トイプードル(レッド)",{fur:"#c4552f",muz:"#e08a62"});
+  V("pombeige","pomwhite","ポメラニアン(白)",{fur:"#fff6ea",muz:"#fff"});
+  V("pombeige","pomcream","ポメラニアン(クリーム)",{fur:"#f3dcae",muz:"#fff3dc"});
+  V("shiba","shibablack","黒柴",{fur:"#3a3338",muz:"#d9a46c",inner:"#8a6a7a"});
+  V("shiba","shibawhite","白柴",{fur:"#fff3e0",muz:"#fff"});
+  V("chihuahua","chiwhite","チワワ(白)",{fur:"#fff1dd",muz:"#fff8ee"});
+  V("chihuahua","chiblack","チワワ(黒)",{fur:"#3a3338",muz:"#7a6a68"});
+  V("frenchbull","frenchblack","フレンチブル(黒)",{fur:"#4a4047",muz:"#6a5f66"});
+  V("frenchbull","frenchfawn","フレンチブル(フォーン)",{fur:"#e0b27c",muz:"#f1d3ac"});
+  V("dachshund","dachscream","ダックス(クリーム)",{fur:"#e8c08a",ear:"#c99a5e",muz:"#f6e0b8"});
+  V("husky","huskyred","ハスキー(レッド)",{fur:"#c98a5a",mask:"#9a5a38"});
+  V("pug","pugblack","パグ(黒)",{fur:"#4a4047",ear:"#2a2427",muz:"#2a2427"});
+  V("golden","goldenwhite","ホワイトゴールデン",{fur:"#fff3dc",ear:"#f1d7a8"});
+  ["shiba","tpbeige","pombeige","maltese","pomblack","tpbrown","corgi","toypoodle","golden","chihuahua","pomeranian","pug","tpwhite","tpsilver","pomwhite","shibablack","chiwhite","frenchblack"].forEach(function(k){var d=DOGS.filter(function(x){return x[0]===k})[0];if(!d)return;var o={};for(var q in d[2])o[q]=d[2][q];o.bow=1;DOGS.push([k+"b",d[1]+"(リボン)",o])});
   var dogKeys=[];
   DOGS.forEach(function(d){ICONS[d[0]]=dog(d[2]);LABEL[d[0]]=d[1];dogKeys.push(d[0])});
   /* ---------- どうぶつ(いぬと同じ画風でそろえる) ---------- */
@@ -360,6 +384,15 @@ window.KN_MORE=function(ICONS,LABEL,F){
     ["panda","パンダ",{fur:"#fff",ears:"round",ear:"#2f2a2f",muz:"#fff",eyep:"#2f2a2f",eyeW:1}],
     ["fox","きつね",{fur:"#ff8f3a",ears:"point",inner:"#5a3328",muz:"#fff7ea",cw:"#fff7ea",mw:4.6,mh:3.4}],
     ["hamster","ハムスター",{fur:"#ffc978",ears:"round",inner:"#ffb3c8",cheek:1,patch:"#e8964a",muz:"#fff3dc",mw:4.6,mh:3.6,nose:"#ff7da0"}],
+    ["tiger","とら",{fur:"#ffb347",ears:"round",inner:"#fff",muz:"#fff7e8",mw:4.6,mh:3.4,stripes:"#3a2c3f",whisk:1,nose:"#ff6f91"}],
+    ["lion","ライオン",{fur:"#ffcf6e",ear:"#c98b3a",ears:"round",inner:"#ffb3a0",puff:1,cheek:1,muz:"#fff3d6",mw:4.6,mh:3.6,whisk:1,nose:"#7a4a2a"}],
+    ["pig","ぶた",{fur:"#ffb8cf",ears:"point",ear:"#ff9fbd",inner:"#ff7fa8",muz:"#ff9fbd",mw:5.8,mh:4.2,nose:"#d94f7d"}],
+    ["cow","うし",{fur:"#fff",ears:"float",ear:"#3a3338",patch:"#3a3338",muz:"#ffc2d0",mw:6,mh:4.2,nose:"#e87f9f"}],
+    ["sheep","ひつじ",{fur:"#fff",ears:"float",ear:"#c9a98a",puff:1,cheek:1,muz:"#f3e3d3",mw:4.6,mh:3.4}],
+    ["koala","コアラ",{fur:"#b9bdc9",ears:"round",inner:"#fff",muz:"#d5d8e0",mw:4,mh:3.4,nose:"#3a3338"}],
+    ["monkey","さる",{fur:"#a86a3a",ears:"round",inner:"#f2cfa0",muz:"#f6d9ae",mw:6.4,mh:5,nose:"#6a3a1a"}],
+    ["mouse","ねずみ",{fur:"#c9ccd6",ears:"round",inner:"#ffc2d6",muz:"#fff",mw:4.2,mh:3.2,nose:"#ff7da0",whisk:1}],
+    ["tanuki","たぬき",{fur:"#9a8470",ears:"round",inner:"#6a5a4a",mask:"#4a3f3f",muz:"#f1e3cf",mw:5,mh:3.6}],
     ["unicorn","ユニコーン",{fur:"#fff",ears:"point",inner:"#ffc2d6",fringe:["#ff9ad0","#b79bff"],horn:1,muz:"#fff",mw:4.4,mh:3.4,nose:"#ff7da0"}]
   ];
   PETS.forEach(function(d){ICONS[d[0]]=dog(d[2]);if(!LABEL[d[0]])LABEL[d[0]]=d[1]});
@@ -442,7 +475,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   LABEL.mirror="てかがみ";
   var CATS=[
     ["いぬ",dogKeys.concat(["paw","bone"])],
-    ["どうぶつ",["cat","bunny","bear","chick","panda","fox","frog","whale","penguin","unicorn","hamster","octopus","butterfly"]],
+    ["どうぶつ",["cat","bunny","bear","chick","panda","fox","frog","whale","penguin","unicorn","hamster","octopus","butterfly","tiger","lion","pig","cow","sheep","koala","monkey","mouse","tanuki"]],
     ["かお",["smile","wink","heartEyes","kiss","cool","surprised","sleepy","cry","angry"]],
     ["ハート・キラ",["heart","heart2","heartO","star","starO","spark","ribbon","crown","wand","gem","mirror","flower","rainbow","cloud","sun","moon","note","clover","tulip","butterfly","cherry"]],
     ["たべもの",["cake","berry","candy","ice","cup","coffee","onigiri","ramen","pizza","donut","macaron","crepe","lemon","peach","watermelon","cherry","beer","cocktail"]],
@@ -585,7 +618,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
   var PENS=["#e0409a","#ff6fb5","#8a4fff","#1f9de0","#1fb5ad","#22a96a","#ff8a1f","#e5484d","#7a5b86"];
   var KAO=["(*^_^*)","(≧▽≦)","(^o^)/","(´∀`)","(*´ω`*)","(T_T)","(>_<)","(＾◇＾)","(^_-)☆","( ´▽` )ﾉ","m(_ _)m","ヾ(＠⌒ー⌒＠)ノ","(*^o^*)","(´；ω；`)","(°◇°)","(≧∇≦)b","(*´艸`*)","orz","ｷﾀ━━(ﾟ∀ﾟ)━━!!","(((o(*ﾟ▽ﾟ*)o)))","＼(^o^)／","(o^∀^o)"];
   var DEC=["☆彡","★彡","☆.｡.:*・°☆","*:..｡o○☆ﾟ・:*:.｡","♪～(￣ε￣ )","～♪","♡♡♡","☆*:.｡. .｡.:*☆","✿*ﾟ‘ﾟ･✿","･:*+.♡.+*:･","★☆★☆★","(*^ー゜)v","…(ﾟдﾟ)…","☆:.｡. o(≧▽≦)o .｡.:☆"];
-  var QS=["平成でいちばん思い出に残ってる曲は?","ガラケー時代のいちばんの思い出は?","いま一番ほしいものは?","最近ハマってることは?","仕事、がんばってる?近況おしえて","ひとりの休日はどう過ごす?","最近うれしかったことは?","最近おどろいたことは?","いま行きたい場所は?","もし1週間休みがあったら?","むかし好きだったのに今は見なくなったものは?","10年前の自分に一言","10年後はどうなっていたい?","最近の癒やしは?","ふたりが出会ったころの第一印象は?","さいごの晩ごはんは何がいい?","ひみつのあだ名をつけるなら?","いま会いたい人は?","好きな季節とその理由は?","最近ほめられたことは?","これだけは譲れないこだわりは?","なつかしくて泣きそうになったものは?","平成に戻れるならいつに行きたい?","いまの自分を一言でいうと?"];
+  var QS=["平成でいちばん思い出に残ってる曲は?","ガラケー時代のいちばんの思い出は?","いま一番ほしいものは?","最近ハマってることは?","仕事、がんばってる?近況おしえて","ひとりの休日はどう過ごす?","最近うれしかったことは?","最近おどろいたことは?","いま行きたい場所は?","もし1週間休みがあったら?","むかし好きだったのに今は見なくなったものは?","10年前の自分に一言","10年後はどうなっていたい?","最近の癒やしは?","ふたりが出会ったころの第一印象は?","さいごの晩ごはんは何がいい?","ひみつのあだ名をつけるなら?","いま会いたい人は?","好きな季節とその理由は?","最近ほめられたことは?","これだけは譲れないこだわりは?","なつかしくて泣きそうになったものは?","平成に戻れるならいつに行きたい?","いまの自分を一言でいうと?","最近読んだ・観てよかったものは?","今年いちばん学んだことは?","いまの小さな目標は?そのための一歩は?","最近のストレス解消法は?","続けてよかった習慣は?やめてよかった習慣は?","おすすめの便利グッズ・アプリは?","最近お金を使って満足したものは?","最近のからだの調子は?睡眠はとれてる?","いま悩んでることは?(聞くだけでもOK)","おすすめのお店・レシピおしえて","この1年で変わったことは?","来年やりたいことは?","ふたりでやってみたいことは?","最近「ありがたいな」と思ったことは?","自分をほめるなら何をほめる?"];
   var DAYS=["日","月","火","水","木","金","土"];
   var $=function(i){return document.getElementById(i)};
   var views=["setupv","whov","home","newv","joinv","nbv"];
@@ -664,9 +697,11 @@ window.KN_MORE=function(ICONS,LABEL,F){
   /* ---------- editor ---------- */
   var ed=$("tx");
   (function(){
-    var H=["☼ あさ:","✦ おひる:","☽ よる:","★ きょうのできごと:","♡ うれしかったこと:","☁ もやもやしたこと:","✿ たべたもの:","♪ きいた曲・みたもの:","✎ あしたの楽しみ:","☆ ひとこと:"];
+    var H=["☼ あさ:","✦ おひる:","☽ よる:","★ きょうのできごと:","♡ ありがとう:","✿ うれしかったこと:","☁ もやもやしたこと:","✎ きょうの学び・気づき:","☑ あしたいちばんにやること:","♨ からだ(睡眠・食事・運動):","✿ たべたもの:","♪ きいた曲・みたもの:","¥ お金のメモ:","☆ ひとこと:"];
     var hb=$("hints");
     H.forEach(function(h){var b=el("button","chip",h.replace(/:$/,""));b.type="button";noBlur(b);b.onclick=function(){var tx=ed.innerText||"";restore();document.execCommand("insertText",false,(tx.trim()?"\n":"")+h+" ");check()};hb.appendChild(b)});
+    function dt(){var d=new Date(),W=["日","月","火","水","木","金","土"];$("nbd").textContent="✎ "+(d.getMonth()+1)+"月"+d.getDate()+"日("+W[d.getDay()]+")  のきろく   ☼ てんき(   )  ♡ きぶん(   )"}
+    dt();
     function cn(){var n=(ed.innerText||"").replace(/\s/g,"").length;$("cnt").textContent=n?n+"文字":""}
     ed.addEventListener("input",cn);setInterval(cn,1500);
   })();
@@ -806,8 +841,26 @@ window.KN_MORE=function(ICONS,LABEL,F){
   var CHARAS=["ドラえもん","ちびまる子ちゃん","セーラームーン","サザエさん","クレヨンしんちゃん","アンパンマン","ピカチュウ","カードキャプターさくら","名探偵コナン","孫悟空","ルフィ","ハム太郎","トトロ","キキ","ケロロ軍曹","犬夜叉","ルパン三世","ベジータ"];
   function rankG(){return{type:"rank",t:"{:crown:} 今日の"+R(RANKS)+"ランキング",ans:["","",""]}}
   function fillG(){var f=R(FILLS);return{type:"fill",t:f[0]+" "+f[1],val:""}}
+  function listG(ti,hint){return function(){return{type:"rank",list:true,hint:hint,t:ti,ans:["","",""]}}}
+  var USEFUL=[
+    listG("{:heart:} 今日の「ありがとう」3つ","ありがとうと思ったこと"),
+    listG("{:star:} 今日がんばったこと3つ","がんばったこと"),
+    listG("{:flower:} 今日の小さな気づき・学び","気づいたこと"),
+    function(){return{type:"fill",t:"{:pen:} 今日の学び・気づきをひとこと",val:""}},
+    function(){return{type:"fill",t:"{:note:} あしたいちばんにやることは?",val:""}},
+    function(){return{type:"fill",t:"{:book:} 最近読んだ・観たもの&ひとこと感想",val:""}},
+    function(){return{type:"fill",t:"{:cake:} 自分へのごほうびは?",val:""}},
+    function(){return{type:"fill",t:"{:cloud:} 気になってることは?(あした一歩だけやるなら?)",val:""}},
+    function(){return{type:"meter",t:"{:moon:} 昨夜の睡眠の質",a:"{:star:}",b:"{:starO:}",lvl:0}},
+    function(){return{type:"meter",t:"{:drop:} 今日の水分・食事バランス",a:"{:drop:}",b:"{:heartO:}",lvl:0}},
+    function(){return{type:"meter",t:"{:fire:} 今日の集中度",a:"{:fire:}",b:"{:heartO:}",lvl:0}},
+    function(){return{type:"choose",t:"{:heart:} 今日のからだ",opts:["{:sun:} 元気","{:cloud:} ちょっとだるい","{:moon:} 睡眠不足","{:umbrella:} 頭・おなかが…","{:rainbow:} ぐっすり"],sel:-1}},
+    function(){return{type:"choose",t:"{:star:} 今日の運動",opts:["たくさん歩いた","ストレッチ","筋トレ","ランニング","今日は休んだ"],sel:-1}},
+    function(){return{type:"choose",t:"{:crown:} 今日はどれが進んだ?",opts:["仕事・勉強","家のこと","お金のこと","人づきあい","自分の時間"],sel:-1}}
+  ];
   var GEN=[
     rankG,rankG,
+    USEFUL[0],USEFUL[1],USEFUL[2],USEFUL[3],USEFUL[4],USEFUL[5],USEFUL[6],USEFUL[7],USEFUL[8],USEFUL[9],USEFUL[10],USEFUL[11],USEFUL[12],USEFUL[13],
     function(){return{type:"mood",t:"{:ribbon:} 今日の気分",opts:["{:heart:} うきうき","{:moon:} まったり","{:cloud:} ちょっとセンチ","{:crown:} 無敵モード","{:berry:} ときめき","{:rainbow:} ぼちぼち","{:cup:} おつかれ","{:spark:} ハイテンション"],sel:-1,a:HF,b:HE,lvl:0}},
     function(){return{type:"meter",t:"{:heart:} 今日の"+R(["おつかれ","ねむけ","おなかすいた","ごきげん","やる気","ひとりになりたい","だれかと話したい"])+"度",a:HF,b:HE,lvl:0}},
     function(){return{type:"meter",t:"{:spark:} 今日の運勢",a:"{:star:}",b:"{:starO:}",lvl:0}},
@@ -821,7 +874,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
     var l=[];
     if(c.type==="rank"){
       var ic=["{:crown:}","{:star:}","{:starO:}"];
-      c.ans.forEach(function(v,k){v=(v||"").trim().slice(0,60);if(v)l.push(ic[k]+" "+(k+1)+"位 "+v)});
+      c.ans.forEach(function(v,k){v=(v||"").trim().slice(0,60);if(v)l.push(c.list?("{:heart:} "+v):(ic[k]+" "+(k+1)+"位 "+v))});
     }else if(c.type==="mood"){
       if(c.sel>=0)l.push(c.opts[c.sel]);
       if(c.lvl)l.push("テンション "+bar(c.lvl,c.a,c.b));
@@ -868,7 +921,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
     corners.forEach(function(c,i){
       var d=el("div","cn");d.appendChild(rich(el("b"),c.t));
       if(c.type==="rank"){
-        c.ans.forEach(function(v,k){var inp=el("input");inp.maxLength=60;inp.placeholder=(k+1)+"位は?";inp.value=v;inp.oninput=function(){c.ans[k]=inp.value;check()};d.appendChild(inp)});
+        c.ans.forEach(function(v,k){var inp=el("input");inp.maxLength=60;inp.placeholder=c.list?((k+1)+"つめ: "+c.hint):((k+1)+"位は?");inp.value=v;inp.oninput=function(){c.ans[k]=inp.value;check()};d.appendChild(inp)});
       }else if(c.type==="mood"){
         chipsOf(d,c);d.appendChild(el("div","q","テンションは?"));tap(d,c);
       }else if(c.type==="meter"){
