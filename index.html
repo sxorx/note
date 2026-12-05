@@ -122,6 +122,17 @@ h1 .t{background:linear-gradient(100deg,#2b3a7a 0%,#4d63e8 25%,#d9a93b 50%,#4d63
 .pgf{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:6px}
 .pgf .del{opacity:.55}
 .pgf .del:hover,.pgf .del:focus{opacity:1}
+
+.hbox{border:2.5px solid var(--pink);border-radius:16px;background:var(--mine);padding:8px 10px 6px;margin:2px 0 6px}
+.hbox.pulse{animation:hp .7s ease-out}
+@keyframes hp{0%{box-shadow:0 0 0 0 rgba(77,99,232,.55);transform:scale(.985)}60%{box-shadow:0 0 0 8px rgba(77,99,232,0)}100%{transform:scale(1)}}
+.hbt{font-size:.82rem;font-weight:700;color:var(--pink);margin:0 0 4px}
+#hcat .tab[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;font-family:"Zen Maru Gothic",sans-serif;font-size:.8rem}
+.wl{color:var(--sub);margin-right:2px}
+.wb{font:inherit;font-size:.8rem;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:1px 9px 1px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:2px}
+.wb[aria-pressed="true"]{border-color:var(--pink);background:var(--mine);font-weight:700}
+.wb .em{width:1.3em;height:1.3em}
 /* ---- きらきらMAX ---- */
 .card,.book,.pg{border:3px solid transparent;background:linear-gradient(135deg,#fdfdff,#f3f6ff 55%,#f6f1ff) padding-box,linear-gradient(120deg,#7f9bff,#f3c24f,#b8a2ff,#6fe0d0,#7f9bff) border-box;background-size:100% 100%,300% 300%;animation:bd 6s linear infinite}
 .pg{background:linear-gradient(var(--mine),var(--mine)) padding-box,linear-gradient(120deg,#7f9bff,#f3c24f,#b8a2ff,#6fe0d0,#7f9bff) border-box;background-size:100% 100%,300% 300%}
@@ -229,7 +240,7 @@ h1 .t{background:linear-gradient(100deg,#2b3a7a 0%,#4d63e8 25%,#d9a93b 50%,#4d63
     <div class="eg" id="eg"></div>
     <label style="margin-top:10px">♡ 書き出しのヒント(タップすると入るよ)</label>
     <div class="row" id="hcat" style="margin:2px 0 6px"></div>
-    <div class="chips" id="hints" style="max-height:none"></div>
+    <div class="hbox" id="hbox"><div class="hbt" id="hbt"></div><div class="chips" id="hints" style="max-height:none"></div></div>
     <div class="nbp"><div class="nbd" id="nbd"></div>
     <div id="tx" contenteditable="true" role="textbox" aria-multiline="true" data-ph="きょうのできごと、ひみつの話、なんでも書いてね♡&#10;&#10;朝はなにしてた？ お昼は？ 夜は？&#10;うれしかったこと、もやもやしたこと、&#10;なんでも長〜く書いてだいじょうぶだよ"></div></div>
     <div class="note" id="cnt" style="text-align:right;margin-top:2px"></div>
@@ -725,6 +736,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
 
   /* ---------- editor ---------- */
   var ed=$("tx");
+  var weather="",drawWeather=function(){},WTH=[["sun","はれ"],["cloud","くもり"],["umbrella","あめ"],["snow","ゆき"],["rainbow","にじ"]];
   (function(){
     var HC=[
      ["1日",["☼ あさ:","✦ おひる:","☾ ゆうがた:","☽ よる:","✧ ねる前:","★ きょうのできごと:","☆ きょうのハイライト:","☁ きょうの天気・服:"]],
@@ -738,12 +750,19 @@ window.KN_MORE=function(ICONS,LABEL,F){
     var hb=$("hints"),hcat=$("hcat"),cur0=0;
     function showH(i){
       cur0=i;Array.prototype.forEach.call(hcat.children,function(x,k){x.setAttribute("aria-pressed",k===i?"true":"false")});
-      hb.textContent="";
+      hb.textContent="";$("hbt").textContent="▼ 「"+HC[i][0]+"」のヒント(タップで書き出しが入るよ)";var bx=$("hbox");bx.classList.remove("pulse");void bx.offsetWidth;bx.classList.add("pulse");
       HC[i][1].forEach(function(h){var b=el("button","chip",h.replace(/:$/,""));b.type="button";noBlur(b);b.onclick=function(){var tx=ed.innerText||"";restore();document.execCommand("insertText",false,(tx.trim()?"\n":"")+h+" ");check()};hb.appendChild(b)});
     }
     HC.forEach(function(c,i){var b=el("button","tab",c[0]);b.type="button";noBlur(b);b.onclick=function(){showH(i)};hcat.appendChild(b)});
     showH(0);
-    function dt(){var d=new Date(),W=["日","月","火","水","木","金","土"];$("nbd").textContent="✎ "+(d.getMonth()+1)+"月"+d.getDate()+"日("+W[d.getDay()]+")  のきろく   ☼ てんき(   )  ♡ きぶん(   )"}
+    function dt(){
+      var d=new Date(),W=["日","月","火","水","木","金","土"],n=$("nbd");n.textContent="";
+      n.appendChild(el("div","","✎ "+(d.getMonth()+1)+"月"+d.getDate()+"日("+W[d.getDay()]+")  のきろく"));
+      var r=el("div","wrow");r.appendChild(el("span","wl","てんき"));
+      WTH.forEach(function(w){var b=el("button","wb");b.type="button";noBlur(b);b.setAttribute("aria-pressed",weather===w[0]?"true":"false");rich(b,"{:"+w[0]+":}");b.appendChild(document.createTextNode(w[1]));b.onclick=function(){weather=weather===w[0]?"":w[0];drawWeather()};r.appendChild(b)});
+      n.appendChild(r);
+    }
+    drawWeather=dt;
     dt();
     function cn(){var n=(ed.innerText||"").replace(/\s/g,"").length;$("cnt").textContent=n?n+"文字":""}
     ed.addEventListener("input",cn);setInterval(cn,1500);
@@ -1071,7 +1090,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
     $("nt").textContent=b.id||(b.partner+"と私の交換ノート");
     $("kv").textContent=b.code||("ID: "+b.id);$("kc").hidden=true;
     rich($("askt"),"{:ribbon:} "+b.partner+"にお題をだそう(2つまで)");
-    ed.innerHTML="";photos=[];corners=[];daily=[];asks=[];pend=null;pendA=[];resetDraw();
+    ed.innerHTML="";weather="";drawWeather();photos=[];corners=[];daily=[];asks=[];pend=null;pendA=[];resetDraw();
     renderThumbs();renderCorners();renderAsks();renderPend();$("pst").textContent="";
     $("pages").textContent="";$("more").hidden=true;$("nst").textContent="読み込み中…";
     show("nbv");loadDays(b);if(!myName)openWho();
@@ -1147,7 +1166,7 @@ window.KN_MORE=function(ICONS,LABEL,F){
       var sp0=rich(el("b","pgw"),av+" ");sp0.appendChild(document.createTextNode(who));
       if(isNew){var nb=el("span","","NEW");nb.style.cssText="margin-left:6px;background:var(--pink);color:#fff;border-radius:99px;padding:0 7px;font-size:.7rem";sp0.appendChild(nb)}
       lf.appendChild(sp0);
-      lf.appendChild(el("div","pgt","✎ "+fmtFull(d.createdAt)));
+      var wv=WTH.filter(function(w){return w[0]===d.weather})[0];lf.appendChild(rich(el("div","pgt"),"✎ "+fmtFull(d.createdAt)+(wv?"  {:"+wv[0]+":} "+wv[1]:"")));
       var pv="";if(Array.isArray(d.segs))pv=d.segs.map(function(g){return Array.isArray(g)&&typeof g[0]==="string"?g[0]:""}).join("");else if(typeof d.text==="string")pv=d.text;
       pv=pv.replace(/\{:[A-Za-z0-9]+:\}/g,"").replace(/\s+/g," ").trim().slice(0,34);
       var pvEl=el("div","pgp",pv?pv+"…":"");
@@ -1216,11 +1235,12 @@ window.KN_MORE=function(ICONS,LABEL,F){
       if(qa.length)doc.reply={to:pend.id,qa:qa};
     }
     if(asks.length)doc.asks=asks.slice(0,2);
+    if(weather&&WTH.some(function(w){return w[0]===weather}))doc.weather=weather;
     if(!segs.length&&!doc.photos&&!doc.corners&&!doc.daily&&!doc.reply&&!doc.asks&&!doc.doodle&&!doc.yt)return;
     if(JSON.stringify(doc).length>245000){$("pst").textContent="写真やおえかきが多すぎるみたい。どれかへらしてね";return}
     posting=true;check();
     db.collection("nb/"+cur.h+"/entries").add(doc).then(function(){
-      ed.innerHTML="";photos=[];corners=[];daily=[];asks=[];pendA=[];resetDraw();
+      ed.innerHTML="";weather="";drawWeather();photos=[];corners=[];daily=[];asks=[];pendA=[];resetDraw();
       renderThumbs();renderCorners();renderAsks();renderPend();$("pst").textContent="書けたよ♡";$("sharepost").hidden=false;
     }).catch(function(e){
       var c=e&&e.code;
